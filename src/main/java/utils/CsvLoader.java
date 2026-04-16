@@ -1,6 +1,8 @@
 package utils;
 
 import models.Paciente;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -11,10 +13,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CsvLoader {
+    private static final Logger log = LoggerFactory.getLogger(CsvLoader.class);
 
     public static List<Paciente> cargarPacientes() {
 
         Path ruta = Paths.get("src/main/resources/pacientes.csv");
+        log.info("Cargando viajeros desde {}", ruta);
         List<Paciente> consultas = new ArrayList<>();
 
         try {
@@ -39,9 +43,11 @@ public class CsvLoader {
                         Integer.parseInt(campos.get(7)),
                         Boolean.parseBoolean(campos.get(8).trim())
                 ));
+                log.debug("Paciente cargado: {}", campos.get(1));
             });
 
         } catch (IOException e) {
+            log.error("Error al leer el fichero CSV", e);
             throw new RuntimeException(e);
         }
 
